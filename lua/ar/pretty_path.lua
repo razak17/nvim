@@ -21,12 +21,20 @@ function M.pretty_path(truncate)
   path = ar.norm(path)
   local root = root_util.get({ normalize = true })
   local cwd = root_util.cwd()
+  local home = ar.norm(uv.os_homedir() or '')
 
-  if opts.relative == 'cwd' and path:find(cwd, 1, true) == 1 then
-    path = path:sub(#cwd + 2)
-  elseif path:find(root, 1, true) == 1 then
-    path = path:sub(#root + 2)
+  local function relative_to(base, display_prefix)
+    if base == '' then return end
+    local prefix = base:gsub('/+$', '') .. '/'
+    if path:sub(1, #prefix) == prefix then
+      return (display_prefix or '') .. path:sub(#prefix + 1)
+    end
   end
+
+  path = (opts.relative == 'cwd' and relative_to(cwd))
+    or relative_to(root)
+    or relative_to(home, '~/')
+    or path
 
   local sep = package.config:sub(1, 1)
   local parts = vim.split(path, '[\\/]')
