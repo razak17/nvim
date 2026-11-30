@@ -33,7 +33,12 @@ vim.o.softtabstop = -1
 vim.o.cindent = true -- Increase indent on line after opening brace
 vim.o.smartindent = true
 vim.o.laststatus = 3
-vim.o.autocomplete = true
+ar.augroup('Autocomplete', {
+  event = { 'BufEnter' },
+  command = function(args)
+    vim.bo[args.buf].autocomplete = vim.fn.win_gettype() ~= 'popup'
+  end,
+})
 ------------------------------------------------------------------------------
 -- Leader {{{1
 ------------------------------------------------------------------------------
