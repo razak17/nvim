@@ -1,7 +1,6 @@
 ar.pack.add({
   {
     src = 'https://github.com/mistweaverco/kulala.nvim',
-    version = 'v5.3.4',
     cond = function()
       return ar.get_plugin_cond('kulala.nvim', ar.plugins.coding)
     end,
