@@ -229,13 +229,19 @@ o.pumborder = winborder
 o.pumheight = 15
 o.confirm = true -- make vim prompt me to save before doing destructive things
 if ar.config.completion.variant == 'native' then
-  o.autocomplete = true
+  -- Cross-buffer word completion can expose values from dotenv files.
+  opt.complete:remove({ 'w', 'b', 'u', 'U' })
   opt.complete:append('o')
   ar.augroup('Autocomplete', {
     event = { 'BufEnter' },
-    desc = 'Disable completion for popups',
+    desc = 'Disable autocompletion in popups and dotenv files',
     command = function(args)
-      vim.bo[args.buf].autocomplete = fn.win_gettype() ~= 'popup'
+      local name = vim.fs.basename(vim.api.nvim_buf_get_name(args.buf))
+      local dotenv = vim.startswith(name, '.env')
+        or vim.endswith(name, '.env')
+        or name:find('%.env%.') ~= nil
+      vim.bo[args.buf].autocomplete = not dotenv and fn.win_gettype() ~= 'popup'
+      if dotenv then vim.opt_local.complete:remove('.') end
     end,
   })
   -- https://github.com/neovim/neovim/issues/38248
