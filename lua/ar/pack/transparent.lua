@@ -30,6 +30,7 @@ ar.pack.add({
 
     require('transparent').setup({
       extra_groups = {
+        'NormalNC',
         'PopupNormal',
         'PopupBorder',
         'NormalFloat',
