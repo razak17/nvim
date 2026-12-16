@@ -59,10 +59,17 @@ ar.pack.add({
     cond = function()
       return ar.get_plugin_cond('twoslash-queries.nvim', enabled)
     end,
-    -- stylua: ignore
-    keys = {
-      { '<localleader>lI', '<Cmd>TwoslashQueriesInspect<CR>', desc = 'twoslash-queries: inspect', },
-    },
+    keys = function(load)
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = { 'typescript', 'typescriptreact' },
+        once = true,
+        callback = load,
+      })
+      -- stylua: ignore
+      return {
+        { '<localleader>lI', '<Cmd>TwoslashQueriesInspect<CR>', desc = 'twoslash-queries: inspect' }
+      }
+    end,
     setup = function()
       require('twoslash-queries').setup({
         highlight = 'DiagnosticVirtualTextInfo',
