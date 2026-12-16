@@ -24,4 +24,24 @@ ar.pack.add({
     end,
     ft = { 'json', 'yaml' },
   },
+  {
+    src = 'https://github.com/kristoferssolo/jsonl.nvim',
+    cond = function() return ar.get_plugin_cond('jsonl.nvim') end,
+    cmd = { 'JSONLConvert' },
+    ft = { 'jsonl', 'json' },
+    init = function()
+      vim.filetype.add({
+        extension = {
+          jsonl = 'jsonl',
+          jsonlines = 'jsonl',
+          ndjson = 'jsonl',
+        },
+      })
+      ar.add_to_select('command_palette', {
+        ['JSONL Convert'] = function() vim.cmd('JSONLConvert') end,
+      })
+    end,
+    setup = function() require('jsonl').setup() end,
+    dependencies = { { src = 'nvim-treesitter/nvim-treesitter' } },
+  },
 })
