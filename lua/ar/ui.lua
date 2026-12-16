@@ -403,6 +403,7 @@ local filetypes = ar.p_table({
   ['help'] = presets.tool_panel:with({ cursorline = true, statusline = true }),
   ['http'] = presets.statusline_only,
   ['httpResult'] = presets.tool_panel,
+  ['json.kulala_ui'] = presets.tool_panel:with({ winbar = 'ignore' }),
   ['lazy'] = presets.tool_panel,
   ['list'] = presets.tool_panel,
   ['log'] = presets.tool_panel,
