@@ -445,13 +445,13 @@ ar.pack.add({
     end)()
 
     if require('ar.pack.lazydev') then
-      ar.pack.blink_opts = vim.g.blink_add_source({ 'lazydev' }, {
+      ar.pack.blink_opts = vim.g.blink_add_source({}, {
         lazydev = {
           name = '[LAZYDEV]',
           module = 'lazydev.integrations.blink',
           score_offset = 100, -- show at a higher priority than lsp
         },
-      }, opts)
+      }, ar.pack.blink_opts)
       ar.pack.blink_opts.sources.per_filetype = vim.tbl_deep_extend(
         'force',
         ar.pack.blink_opts.sources.per_filetype or {},
