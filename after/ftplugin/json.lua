@@ -27,18 +27,21 @@ if vim.fn.expand('%:t') == 'package.json' then
   local function with_desc(desc)
     return { buffer = 0, desc = fmt('package-info: %s', desc) }
   end
-  local package_info = require('package-info')
+
+  local function p(action)
+    return function() require('package-info')[action]() end
+  end
 
   vim.g.whichkey_add_spec({ '<leader><leader>P', group = 'Package Info' })
 
-  map('n', '<leader><leader>Pt', package_info.toggle, with_desc('toggle'))
-  map('n', '<leader><leader>Pu', package_info.update, with_desc('update'))
-  map('n', '<leader><leader>Pd', package_info.delete, with_desc('delete'))
-  map('n', '<leader><leader>Pi', package_info.install, with_desc('install new'))
+  map('n', '<leader><leader>Pt', p('toggle'), with_desc('toggle'))
+  map('n', '<leader><leader>Pu', p('update'), with_desc('update'))
+  map('n', '<leader><leader>Pd', p('delete'), with_desc('delete'))
+  map('n', '<leader><leader>Pi', p('install'), with_desc('install new'))
   map(
     'n',
     '<leader><leader>Pc',
-    package_info.change_version,
+    p('change_version'),
     with_desc('change version')
   )
 end
