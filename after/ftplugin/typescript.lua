@@ -114,7 +114,7 @@ if ts_cond('ts_ls') or ts_cond('tsc') then
     function()
       execute({
         command = 'typescript.findAllFileReferences',
-        arguments = { vim.uri_from_bufnr(0) },
+        arguments = { vim.uri.from_buf(0) },
       })
     end,
     'File References'
