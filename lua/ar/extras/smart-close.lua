@@ -32,6 +32,7 @@ local smart_close_buftypes = ar.p_table({
 local smart_close_exclusions = ar.p_table({
   ['gitcommit'] = true,
   ['fyler'] = true,
+  ['NeogitStatus'] = true,
 })
 
 function ar.smart_close()
