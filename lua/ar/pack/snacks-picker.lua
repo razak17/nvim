@@ -170,6 +170,43 @@ local function imports()
   })()
 end
 
+---@param dir string
+local function snacks_yazi(dir)
+  local snacks = require('snacks')
+  local chooser = vim.fn.tempname()
+  local win = snacks.win({
+    style = 'float',
+    width = 0.9,
+    height = 0.9,
+    border = 'rounded',
+    enter = true,
+  })
+  vim.fn.jobstart(
+    { 'yazi', '--chooser-file', chooser, dir or vim.fn.getcwd() },
+    {
+      term = true,
+      on_exit = function()
+        win:close()
+        local ok, files = pcall(vim.fn.readfile, chooser)
+        os.remove(chooser)
+        for _, f in ipairs(ok and files or {}) do
+          if f ~= '' then vim.cmd.edit(vim.fn.fnameescape(f)) end
+        end
+      end,
+    }
+  )
+  vim.cmd.startinsert()
+end
+
+local function yazi()
+  if vim.fn.executable('yazi') == 0 then
+    vim.notify('yazi not found on PATH', vim.log.levels.ERROR)
+    return
+  end
+  local dir = vim.fn.expand('%:p:h')
+  snacks_yazi(vim.fn.isdirectory(dir) == 1 and dir or nil)
+end
+
 local function window_picker_action(picker, _, action)
   local items = picker:selected({ fallback = true })
   if not items then
@@ -775,6 +812,7 @@ if ar.config.picker.variant == 'snacks' then
   map('n', '<leader>fvr', p('registers'), { desc = 'registers' })
   map('n', '<leader>fvs', p('search_history'), { desc = 'search history' })
   map({ 'n', 'x' }, '<leader>fw', grep_word, { desc = 'visual selection or word' })
+  map('n', '<leader>fy', yazi, { desc = 'yazi' })
   -- explorer
   map('n', '<leader>fe', function() Snacks.explorer() end, { desc = 'explorer' })
   -- stylua: ignore end
