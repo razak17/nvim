@@ -22,6 +22,7 @@ vim.opt.formatoptions = {
 vim.opt.clipboard = { 'unnamedplus' }
 vim.opt.iskeyword:append('-')
 vim.o.wrap = false
+vim.o.showtabline = 0
 vim.o.wrapmargin = 2
 vim.o.textwidth = 0
 vim.o.autoindent = true
