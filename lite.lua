@@ -279,6 +279,35 @@ require('lazy').setup({
         require('tiny-cmdline').setup()
       end,
     },
+    {
+      'NeogitOrg/neogit',
+      cmd = 'Neogit',
+    -- stylua: ignore
+    keys = {
+      {
+        '<localleader>gs',
+        function() require('neogit').open({
+          cwd = vim.uv.cwd(),
+          no_expand = true
+        }) end,
+        desc = 'open status buffer',
+      },
+      { '<localleader>gc', function() require('neogit').open({ 'commit' }) end, desc = 'open commit buffer', },
+      { '<localleader>gl', function() require('neogit.popups.pull').create() end, desc = 'open pull popup', },
+      { '<localleader>gp', function() require('neogit.popups.push').create({}) end, desc = 'open push popup', },
+    },
+      opts = {
+        disable_signs = false,
+        disable_hint = true,
+        disable_commit_confirmation = true,
+        disable_builtin_notifications = true,
+        disable_insert_on_commit = false,
+        disable_context_highlighting = true,
+        integrations = { diffview = true },
+        graph_style = 'kitty',
+        treesitter_diff_highlight = true,
+      },
+    },
   },
   defaults = { lazy = true },
   performance = { rtp = { reset = false } },
